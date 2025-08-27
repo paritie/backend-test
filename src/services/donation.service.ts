@@ -85,6 +85,7 @@ export const createDonation = async (
             data: {
                 transactionId: transaction.id,
                 walletId: donor.id,
+                userId: donor.id,
                 amount: -amount,
                 balanceBefore: donorWallet.balance,
                 balanceAfter: updatedDonorWallet.balance
@@ -95,6 +96,7 @@ export const createDonation = async (
             data: {
                 transactionId: transaction.id,
                 walletId: beneficiaryId,
+                userId: beneficiaryId,
                 amount: +amount,
                 balanceBefore: beneficiaryWallet.balance,
                 balanceAfter: updatedBeneficiaryWallet.balance

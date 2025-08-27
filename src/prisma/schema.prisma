@@ -4,6 +4,7 @@
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
+// ? background tasks and queues using redis
 generator client {
   provider = "prisma-client-js"
 }
@@ -23,9 +24,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  wallet    Wallet?
-  donations Donation[]
-  received  Donation[] @relation("UserReceivedDonations")
+  wallet       Wallet?
+  donations    Donation[]
+  received     Donation[]         @relation("UserReceivedDonations")
+  transactions TransactionEntry[]
 
   @@index([email])
 }
@@ -79,7 +81,9 @@ model TransactionEntry {
   transaction   Transaction @relation(fields: [transactionId], references: [id])
 
   walletId String
+  userId   String
   wallet   Wallet @relation(fields: [walletId], references: [userId])
+  user     User   @relation(fields: [userId], references: [id])
 
   amount        Float // positive for credit, negative for debit
   balanceBefore Float
@@ -89,6 +93,7 @@ model TransactionEntry {
 
   @@index([transactionId])
   @@index([walletId])
+  @@index([userId])
 }
 
 enum TransactionType {

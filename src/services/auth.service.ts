@@ -63,6 +63,7 @@ export const createUser = async (data: CreateUserT) => {
                 {
                     transactionId: transaction.id,
                     walletId: systemWallet.userId,
+                    userId: systemWallet.userId,
                     amount: -amount,
                     balanceBefore: systemWallet.balance,
                     balanceAfter: updatedSystemWallet.balance,
@@ -70,6 +71,7 @@ export const createUser = async (data: CreateUserT) => {
                 {
                     transactionId: transaction.id,
                     walletId: user.id,
+                    userId: user.id,
                     amount: amount,
                     balanceBefore: user.wallet!.balance,
                     balanceAfter: updatedUserWallet.balance,

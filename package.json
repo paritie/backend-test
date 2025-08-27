@@ -14,7 +14,7 @@
     "build": "npm run clean && tsc && cp -r src/prisma/ dist/prisma/",
     "db:deploy": "cd ./src && npx prisma migrate deploy",
     "db:reset": "cd ./src && npx prisma migrate reset --force",
-    "db:migrate": "cd ./src && npx prisma migrate dev --name set_default_walletBalance_to_0",
+    "db:migrate": "cd ./src && npx prisma migrate dev --name add_relation_btwn_user_and_transactionEntry",
     "db:init": "cd ./src && npx prisma generate",
     "start": "node  dist/server.js",
     "start:prod": "npm run db:deploy:prod && npm run start",
