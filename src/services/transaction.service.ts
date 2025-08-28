@@ -64,3 +64,17 @@ export const getBalanceFromTxs = async (userId: string) => {
 
     return result._sum.amount ?? 0; // default to 0 if null
 };
+
+
+export const getATransaction = async (txId: string) => {
+    const tx = await prisma.transaction.findUnique({
+        where: {
+            id: txId
+        },
+        include: {
+            entries: true
+        }
+    })
+
+    return tx;
+}

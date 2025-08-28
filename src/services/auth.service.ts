@@ -79,7 +79,7 @@ export const createUser = async (data: CreateUserT) => {
             ],
         });
 
-        const {wallet, ...userWithoutWallet} = user;
+        const { wallet, ...userWithoutWallet } = user;
         return userWithoutWallet;
     }, {
         timeout: 15000, // 15s instead of 5s
@@ -98,6 +98,7 @@ export const getUserByEmail = async (email: string) => {
             wallet: true,
             donations: true,
             received: true,
+            transactionEntries: true
         },
     });
 

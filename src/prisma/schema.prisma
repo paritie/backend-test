@@ -24,10 +24,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  wallet       Wallet?
-  donations    Donation[]
-  received     Donation[]         @relation("UserReceivedDonations")
-  transactions TransactionEntry[]
+  wallet             Wallet?
+  donations          Donation[]
+  received           Donation[]         @relation("UserReceivedDonations")
+  transactionEntries TransactionEntry[]
 
   @@index([email])
 }

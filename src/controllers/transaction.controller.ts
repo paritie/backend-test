@@ -1,10 +1,11 @@
 import { asyncHandler } from "@/middlewares/asyncHandler";
-import { setTransactionPIN, getUserTransactions, getBalanceFromTxs } from "@/services/transaction.service";
+import { setTransactionPIN, getUserTransactions, getBalanceFromTxs, getATransaction } from "@/services/transaction.service";
 import utils from "@/utils";
 import { ApiResponse } from "@/utils/ApiResponse";
 import { AppError } from "@/utils/AppError";
 import { User } from "@prisma/client";
 import { NextFunction, Request, Response } from "express";
+import { validate as uuidValidate } from 'uuid';
 
 
 
@@ -61,4 +62,23 @@ export const handleGetUserBalance = asyncHandler(async (req: Request, res: Respo
 
 
     return res.status(200).json(new ApiResponse("success", txs));
+})
+
+export const handleGetATransaction = asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
+
+    const txId = req.params.txId
+
+    const validTxId = uuidValidate(txId);
+    if (!validTxId) {
+        throw new AppError("Invalid transaction ID format", 400);
+    }
+
+    const tx = await getATransaction(txId);
+
+    if (!tx) {
+        throw new AppError("Transaction Entry not found", 404);
+    }
+
+    return res.status(200).json(new ApiResponse("success", tx));
+
 })

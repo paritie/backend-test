@@ -1,5 +1,5 @@
 import express from 'express';
-import { handleCreateTxPIN, handleGetUserTransactions } from "@/controllers/transaction.controller"
+import { handleCreateTxPIN, handleGetATransaction, handleGetUserTransactions } from "@/controllers/transaction.controller"
 const router = express.Router();
 
 
@@ -76,6 +76,30 @@ router.post('/pin', handleCreateTxPIN)
  *         description: List of transactions made by the user
  */
 router.get("/", handleGetUserTransactions)
+
+
+/**
+ * @swagger
+ * /api/tx/{txId}:
+ *   get:
+ *     summary: Get a transaction by Id
+ *     tags: [Transaction]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: txId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The ID of the transaction to retrieve
+ *         example: 5dad3afe-a870-491d-b640-958daf3459f0
+ *     responses:
+ *       200:
+ *         description: A transaction detail with it's entries
+ */
+
+router.get("/:txId", handleGetATransaction)
 
 
 
